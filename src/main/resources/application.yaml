@@ -12,7 +12,18 @@ spring:
       chat:
         options:
           model: gpt-5.4-nano
-          #temperature: 0.7
+    vectorstore:
+      milvus:
+        client:
+          host: "localhost"
+          port: 19530
+          username: "root"
+          password: "milvus"
+        databaseName: "default"
+        collectionName: "vector_store"
+        embeddingDimension: 1536
+        indexType: IVF_FLAT
+        metricType: COSINE
 sfg:
   aiapp:
     vectorStorePath: /tmp/vectorstore.json # will store under C:\tmp\vectorstore.json on Windows
