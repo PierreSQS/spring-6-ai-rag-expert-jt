@@ -9,11 +9,11 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>guru.springframework</groupId>
-    <artifactId>spring-ai-rag-expert-jt</artifactId>
+    <artifactId>spring-6-ai-rag-expert-jt</artifactId>
 
     <version>0.0.1-SNAPSHOT</version>
-    <name>spring-ai-rag-expert-jt</name>
-    <description>spring-ai-rag-expert-jt</description>
+    <name>spring-6-ai-rag-expert-jt</name>
+    <description>spring-6-ai-rag-expert-jt</description>
 
     <properties>
         <java.version>21</java.version>

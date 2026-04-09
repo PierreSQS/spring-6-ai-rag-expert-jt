@@ -2,9 +2,8 @@ package guru.springframework.springairagexpert.services;
 
 import guru.springframework.springairagexpert.model.Answer;
 import guru.springframework.springairagexpert.model.Question;
-import lombok.RequiredArgsConstructor;
-import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.chat.model.ChatResponse;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
@@ -18,32 +17,40 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Created by jt, Spring Framework Guru.
+ * Upgraded code to Spring AI 1.1.4
+ * by Pierrot, 2026-04-09.
  */
-@RequiredArgsConstructor
+@Slf4j
 @Service
 public class OpenAIServiceImpl implements OpenAIService {
 
-    final ChatModel chatModel;
+    final ChatClient chatClient;
     final SimpleVectorStore vectorStore;
 
     @Value("classpath:/templates/rag-prompt-template-meta.st")
     private Resource ragPromptTemplate;
 
+    public OpenAIServiceImpl(ChatClient.Builder chatBuilder, SimpleVectorStore vectorStore) {
+        this.chatClient = chatBuilder.build();
+        this.vectorStore = vectorStore;
+    }
+
     @Override
     public Answer getAnswer(Question question) {
         List<Document> documents = vectorStore.similaritySearch(SearchRequest.builder()
                 .query(question.question()).topK(5).build());
-        List<String> contentList = documents.stream().map(Document::getContent).toList();
+        List<String> contentList = documents.stream().map(Document::getText).toList();
 
         PromptTemplate promptTemplate = new PromptTemplate(ragPromptTemplate);
         Prompt prompt = promptTemplate.create(Map.of("input", question.question(), "documents",
                 String.join("\n", contentList)));
 
-        contentList.forEach(System.out::println);
+        contentList.forEach(log::info);
 
-        ChatResponse response = chatModel.call(prompt);
+        return chatClient
+                .prompt(prompt)
+                .call()
+                .entity(Answer.class);
 
-        return new Answer(response.getResult().getOutput().getContent());
     }
 }

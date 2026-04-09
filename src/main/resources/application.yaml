@@ -1,18 +1,20 @@
 spring:
-  application:
-    name: spring-ai-rag-expert
+  # enable color output in the console
+  output.ansi.enabled: ALWAYS
+  application.name: spring-ai-rag-expert-jt
 #Pass API key as environment variable, e.g. -DOPENAI_API_KEY=your-api-key
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
       embedding:
        options:
-         model: text-embedding-3-small
+         model: text-embedding-3-small # configure a chat model and a temperature of 0.7
       chat:
         options:
-          model: gpt-4-turbo
+          model: gpt-5.4-nano
+          #temperature: 0.7
 sfg:
   aiapp:
-    vectorStorePath: /tmp/vectorstore.json
+    vectorStorePath: /tmp/vectorstore.json # will store under C:\tmp\vectorstore.json on Windows
     documentsToLoad:
-      - classpath:/movies500Trimmed.csv
+      - classpath:/movies500.csv
