@@ -1,6 +1,7 @@
 package guru.springframework.springairagexpert.bootstrap;
 
 import guru.springframework.springairagexpert.config.VectorStoreProperties;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.tika.TikaDocumentReader;
@@ -16,16 +17,12 @@ import java.util.List;
  * but only if the store does not already contain data.
  */
 @Slf4j
+@RequiredArgsConstructor
 @Component
 public class LoadVectorStore implements CommandLineRunner {
 
     private final VectorStoreProperties vectorStoreProperties;
     private final VectorStore vectorStore;
-
-    public LoadVectorStore(VectorStoreProperties vectorStoreProperties, VectorStore vectorStore) {
-        this.vectorStoreProperties = vectorStoreProperties;
-        this.vectorStore = vectorStore;
-    }
 
     @Override
     public void run(String... args) {
