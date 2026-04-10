@@ -4,8 +4,10 @@ import guru.springframework.springairagexpert.model.Answer;
 import guru.springframework.springairagexpert.model.Question;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.chat.prompt.SystemPromptTemplate;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
@@ -27,8 +29,11 @@ public class OpenAIServiceImpl implements OpenAIService {
     final ChatClient chatClient;
     final VectorStore vectorStore;
 
-    @Value("classpath:/templates/rag-prompt-template-meta.st")
+    @Value("classpath:/templates/rag-prompt-template.st")
     private Resource ragPromptTemplate;
+
+    @Value("classpath:/templates/system-message.st")
+    private Resource systemPromptTemplate;
 
     public OpenAIServiceImpl(ChatClient.Builder chatBuilder, VectorStore vectorStore) {
         this.chatClient = chatBuilder.build();
@@ -41,16 +46,22 @@ public class OpenAIServiceImpl implements OpenAIService {
                 .query(question.question()).topK(5).build());
         List<String> contentList = documents.stream().map(Document::getText).toList();
 
-        PromptTemplate promptTemplate = new PromptTemplate(ragPromptTemplate);
-        Prompt prompt = promptTemplate.create(Map.of("input", question.question(), "documents",
-                String.join("\n", contentList)));
-
         contentList.forEach(log::info);
+
+        // Domain-specific instructions sent as the system role (system-message.st)
+        Message systemMessage = new SystemPromptTemplate(systemPromptTemplate).createMessage();
+
+        // User turn: injects the question and retrieved document chunks (rag-prompt-template.st)
+        PromptTemplate userPromptTemplate = new PromptTemplate(ragPromptTemplate);
+        Message userMessage = userPromptTemplate.createMessage(
+                Map.of("input", question.question(), "documents", String.join("\n", contentList)));
+
+        // Combine system and user messages into a single prompt
+        Prompt prompt = new Prompt(List.of(systemMessage, userMessage));
 
         return chatClient
                 .prompt(prompt)
                 .call()
                 .entity(Answer.class);
-
     }
 }
