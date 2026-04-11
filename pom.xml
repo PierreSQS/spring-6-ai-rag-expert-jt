@@ -33,7 +33,7 @@
         <!-- New Model Starter in Spring AI 1.1.4 -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-starter-vector-store-milvus</artifactId>
+            <artifactId>spring-ai-starter-vector-store-qdrant</artifactId>
         </dependency>
         <!-- New Model Starter in Spring AI 1.1.4 -->
         <dependency>
