@@ -43,7 +43,13 @@ sfg:
 # What is a good truck to pull a Sportsman 322 boat? Expected answer: Chevy 2500
 # What is a good truck to pull a Scout 380 LXF boat? Expected answer: Chevy 3500 Duramax
 
-
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
+    guru:
+      springframework:
+        springairagexpert:
+          bootstrap: DEBUG
 
 
 
