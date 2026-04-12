@@ -45,7 +45,7 @@ sfg:
 
 logging:
   level:
-    org.springframework.ai.chat.client.advisor: DEBUG
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG
     guru:
       springframework:
         springairagexpert:
