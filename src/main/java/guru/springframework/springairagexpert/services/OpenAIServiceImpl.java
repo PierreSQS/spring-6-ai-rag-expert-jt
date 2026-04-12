@@ -42,17 +42,22 @@ public class OpenAIServiceImpl implements OpenAIService {
 
     @Override
     public Answer getAnswer(Question question) {
+        // semantic search in the vector store using the user question, limited to 5 results
         List<Document> documents = vectorStore.similaritySearch(SearchRequest.builder()
                 .query(question.question()).topK(5).build());
+
+        // extracts only the text payload from each returned Document
+        // and collects into a List<String>
         List<String> contentList = documents.stream().map(Document::getText).toList();
 
-        contentList.forEach(log::info);
-
         // Domain-specific instructions sent as the system role (system-message.st)
+        // System Message
         Message systemMessage = new SystemPromptTemplate(systemPromptTemplate).createMessage();
 
         // User turn: injects the question and retrieved document chunks (rag-prompt-template.st)
         PromptTemplate userPromptTemplate = new PromptTemplate(ragPromptTemplate);
+
+        // User Message with RAG Context
         Message userMessage = userPromptTemplate.createMessage(
                 Map.of("input", question.question(), "documents", String.join("\n", contentList)));
 
