@@ -4,6 +4,7 @@ import guru.springframework.springairagexpert.model.Answer;
 import guru.springframework.springairagexpert.model.Question;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
@@ -36,7 +37,7 @@ public class OpenAIServiceImpl implements OpenAIService {
     private Resource systemPromptTemplate;
 
     public OpenAIServiceImpl(ChatClient.Builder chatBuilder, VectorStore vectorStore) {
-        this.chatClient = chatBuilder.build();
+        this.chatClient = chatBuilder.defaultAdvisors(new SimpleLoggerAdvisor()).build();
         this.vectorStore = vectorStore;
     }
 

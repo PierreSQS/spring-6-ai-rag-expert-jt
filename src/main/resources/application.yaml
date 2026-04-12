@@ -36,7 +36,7 @@ sfg:
 logging:
   level:
     #guru.springframework.springairag.config: DEBUG
-    #org.springframework.ai.chat.client.advisor: DEBUG
+    org.springframework.ai.chat.client.advisor: DEBUG
     guru.springframework.springairagexpert.bootstrap.LoadVectorStore: DEBUG
 
 
