@@ -42,7 +42,7 @@ public class OpenAIServiceImpl implements OpenAIService {
 
         List<Document> documents = vectorStore.similaritySearch(SearchRequest.builder()
                 .query(question.question()).topK(5).build());
-        List<String> contentList = documents.stream().map(Document::getContent).toList();
+        List<String> contentList = documents.stream().map(Document::getText).toList();
 
         PromptTemplate promptTemplate = new PromptTemplate(ragPromptTemplate);
         Message userMessage = promptTemplate.createMessage(Map.of("input", question.question(), "documents",
@@ -50,7 +50,7 @@ public class OpenAIServiceImpl implements OpenAIService {
 
         ChatResponse response = chatModel.call(new Prompt(List.of(systemMessage, userMessage)));
 
-        return new Answer(response.getResult().getOutput().getContent());
+        return new Answer(response.getResult().getOutput().getText());
     }
 }
 
