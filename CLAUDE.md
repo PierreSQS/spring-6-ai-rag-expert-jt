@@ -38,6 +38,12 @@ Qdrant UI: http://localhost:6333/dashboard
 gRPC port: 6334  
 Persistent data is stored in `./qdrant_data/`.
 
+**`docker-compose.yml` highlights:**
+- Runs `qdrant/qdrant:latest` with `restart: always` — survives crashes automatically
+- Exposes port `6333` (REST/UI) and `6334` (gRPC, used by Spring AI)
+- Mounts `./qdrant_data/` for persistent vector storage across restarts — add it to `.gitignore`
+- Contains a `configs` block (`log_level: INFO`) that is declared but not yet mounted into the service
+
 ## Architecture
 
 ### RAG Pipeline Flow
