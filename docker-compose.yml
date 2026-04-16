@@ -7,9 +7,12 @@ services:
       - "6333:6333"
       - "6334:6334"
 
-    volumes:
-      - ./qdrant_data:/qdrant/storage
+# remove the volumes section for compatibility with Windows, as it can cause issues with file permissions.
+#    volumes:
+#      - ./qdrant_data:/qdrant/storage
 
+# not activated for now, but can be used to set custom configuration for Qdrant
+#  , e.g. to set log level to INFO or DEBUG
 configs:
   qdrant_config:
     content: |
