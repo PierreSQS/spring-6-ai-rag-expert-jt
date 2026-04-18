@@ -45,7 +45,7 @@ public class OpenAIServiceImpl implements OpenAIService {
     public Answer getAnswer(Question question) {
         // semantic search in the vector store using the user question, limited to 5 results
         List<Document> documents = vectorStore.similaritySearch(SearchRequest.builder()
-                .query(question.question()).topK(5).build());
+                .query(question.question()).topK(1).build());
 
         // extracts only the text payload from each returned Document
         // and collects into a List<String>

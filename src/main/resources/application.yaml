@@ -16,6 +16,8 @@ spring:
          model: text-embedding-3-small # configure a chat model and a temperature of 0.7
       chat:
         options:
+          # note the model in use is GPT-5.4-nano, which is a smaller and faster model than gpt-4,
+          # but still provides good performance for many tasks.
           model: gpt-5.4-nano
     vectorstore:
         qdrant:
